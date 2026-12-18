@@ -8,6 +8,7 @@ Stream a 1080p USB webcam from a Windows PC to a 320x240 ILI9341 TFT driven by a
 The PC captures at 1080p, center-crops to 4:3, downscales to 320x240, JPEG-encodes, and sends the frame as UDP packets. The ESP32 reassembles each frame, decodes it in strips, and pushes the strips to the display over DMA while it decodes the next one.
  
 ![Working demo](images/demo.jpg)
+![Camera](images/camera.jpg)
  
 ## Why this project exists
  
@@ -85,8 +86,7 @@ Parity packet: idx == count, payload = [total JPEG length: uint16 LE][1400-byte 
  
 > **Upload tip:** GPIO 2 and GPIO 15 are ESP32 boot strapping pins. If flashing fails with "Wrong boot mode detected", disconnect the DC wire (GPIO 2), flash, then reconnect it.
  
-![Wiring diagram](images/wiring-diagram.png)
-![Pinout](images/pinout.png)
+![Wiring diagram](images/WiringDiagram.jpeg)
  
 ## Software requirements
  
@@ -157,6 +157,8 @@ expected  24 | complete  24 | shown  24.0 fps | superseded 0 | decode avg 38.1 m
 - `shown`: frames actually displayed
 - `superseded`: complete frames replaced before they could be shown
 - `decode avg`: decode plus SPI time per frame, which sets the display ceiling
+- `exit python code`: Pressing Ctrl+C will cancel the live feed and freeze the screen, shortly after a "No signal" mesage will appear. Both the ESP32 and python script will have to be rebooted.
+![No signal](images/noconnection.jpg)
  
 ## Troubleshooting
  
